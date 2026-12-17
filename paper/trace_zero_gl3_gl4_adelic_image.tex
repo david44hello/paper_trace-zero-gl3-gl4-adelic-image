@@ -1,0 +1,231 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={Trace Zero Decides Strong Irreducibility and Full Adelic Image for Non-Self-Dual GL(3) and GL(4)},
+  pdfauthor={Dave Goel}
+}
+
+\theoremstyle{plain}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Trace zero in ranks three and four]{Trace Zero Decides Strong Irreducibility and Full Adelic Image for Non-Self-Dual GL(3) and GL(4)}
+\author{Dave Goel}
+\subjclass[2020]{Primary 11F80; Secondary 11F70, 11R45, 20G25}
+\keywords{Galois representations, adelic images, adjoint trace field, induced representations, non-self-dual cusps}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 17, 2026. This version: December 17, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Let $\pi$ be a regular algebraic cuspidal automorphic representation of $\mathrm{GL}_n$, with $n=3$ or $4$, over a totally real or CM field $F$, and suppose that $\pi$ is not essentially self-dual. I prove a zero-trace dichotomy: either the good places at which the Frobenius trace vanishes have positive density and every attached Galois representation is induced from a proper open subgroup, or this density is zero and every attached Galois representation is strongly irreducible with connected derived group $\mathrm{SL}_n$. In the second case I determine the simultaneous projective image of the closed commutator subgroup of $G_F$ over the adjoint trace field: outside a finite set of rational primes it is the full product, over the places $u$ of that field, of the integral points of the corresponding forms of $\mathrm{PGL}_n$ whose reductions lie in the image of the simply connected cover. At retained primes split completely in a sufficiently large coefficient field, the image on each standard lattice is $\mathrm{SL}_n(\mathbb{Z}_\ell)$.
+\end{abstract}
+
+\section*{Introduction}
+
+This paper continues \cite{GoI} and \cite{GoII} and keeps their numbering: it consists of Sections 17--19, and references such as \cite[\S{}2.4]{GoI} or \cite[\S{}12.3]{GoII} are to the corresponding places in those papers. The terminology is that of \cite[\S{}1]{GoI}. A \emph{member} of $\pi$ is a Galois representation attached to $\pi$ at a coefficient prime, \emph{strong irreducibility} means irreducibility on every open subgroup, and an \emph{ordinary multiplier} is a Hecke character $d$ with $R^\vee d\simeq R$ for the unitary normalization $R$ of $\pi$. Its absence means that $\pi$ is not essentially self-dual.
+
+Theorem~H (\S{}17) concerns regular algebraic cusps of rank three or four over a totally real or CM field without an ordinary multiplier. Every member is then irreducible by \cite[Lemma 3.1 and Corollary 3.3]{GoI}, and the density of good places with Frobenius trace zero decides between two alternatives: every member is induced, or every member is strongly irreducible with connected derived action $\mathrm{SL}_n$. In the second case Theorem~H determines, outside a finite set of rational primes, the simultaneous integral projective image of the closed commutator subgroup over the adjoint trace field. Section 17 proves the dichotomy and the openness of the simultaneous image, Section 18 studies the residual images at large primes and their integral forms, and Section 19 lifts to the integral images and separates the primes.
+
+\setcounter{section}{16}
+\setcounter{maintheorem}{7}
+
+
+\section{The adjoint trace field}
+
+\subsection{Results and scope}
+
+This paper concerns the small ranks in which an irreducible representation without an ordinary multiplier can be forced to have a special linear derived group. I study the product of the images over the \textbf{adjoint} trace field. A twist, or passage to the contragredient, does not change these traces. This is why an assertion taking independent copies for every embedding of an arbitrarily enlarged coefficient field would generally be false.
+
+\begin{maintheorem}
+Let $\pi$ be a regular algebraic cusp of rank $n=3$ or $4$ over a totally real or CM field $F$, without an ordinary multiplier. Exactly one of the following holds.
+
+\begin{enumerate}
+\item The good places of trace zero have positive density, and every member is induced from a proper open subgroup of index dividing $n$.
+\item This density is zero, and every member is strongly irreducible with connected derived action the standard of $\mathrm{SL}_n$ up to duality.
+
+\end{enumerate}
+For a CM field of class number one the second alternative holds if the finite semisimple Weil inertia of $\pi$ is scalar at every finite place.
+
+In the second alternative define
+\begin{equation*}
+          a_v=\operatorname{tr}(g_v)\operatorname{tr}(g_v^{-1})-1,
+          \qquad K_{\mathrm{ad}}=\mathbb Q(a_v:\ v\text{ good}),            \tag{17.1}
+\end{equation*}
+where $g_v$ is the good Frobenius class in any allowed normalization. For every place $u$ of $K_{\mathrm{ad}}$ choose one realization inducing $u$. There is a $K_{\mathrm{ad},u}$-form $G_u$ of $\mathrm{PGL}_n$ for the corresponding projective image. At each rational prime $\ell$ the simultaneous projective image is open in $\prod_{u\mid\ell}G_u(K_{\mathrm{ad},u})$.
+
+Outside a finite set $\Sigma$ of rational primes one can take smooth reductive integral models, still denoted $G_u$, over the local integer rings $\mathcal O_u$ with residue fields $\kappa_u$. Put
+\[
+        P_u^+=\{g\in G_u(\mathcal O_u):\bar g\in G_u(\kappa_u)^+\},
+\]
+where the finite superscript denotes the image of the simply connected cover on residue points. It is the projective special linear or projective special unitary group according to the form. If $\Delta_F$ is the closed commutator subgroup of $G_F$, then
+\begin{equation*}
+             \operatorname{im}_{\mathrm{proj}}(\Delta_F)=
+                    \prod_{\ell\notin\Sigma}\ \prod_{u\mid\ell} P_u^+ .     \tag{17.2}
+\end{equation*}
+At a retained prime split completely in a sufficiently large fixed Galois coefficient field, the image of $\Delta_F$ on each original standard lattice is $\mathrm{SL}_n(\mathbb Z_\ell)$.
+\end{maintheorem}
+
+The image assertions apply also in rank five given strong irreducibility and full special linear derived action throughout. More generally in these ranks their proof works over any number field under these two assumptions and the inertia hypothesis of \cite[\S{}12]{GoII}. There is no assertion about the product of the remaining abelian quotients. For comparison with the description by extra twists in the totally real automorphic setting see \cite{ShT} in rank three and \cite{Sv} in rank four.
+
+For a symplectic comparison, Kumar, Kumari and Weiss \cite[Theorem 1.5 and \S{}3.1]{KKW} study the adelic image attached to a single genus-two Siegel eigenform. They account for relations among its coefficient conjugates by means of inner twists. Here the adjoint traces identify the projective factors, allowing also for passage to the contragredient.
+
+\subsection{The zero-trace dichotomy}
+
+In ranks three and four one has irreducibility at every coefficient choice by \cite[Lemma 3.1 and Corollary 3.3]{GoI}. If some member becomes reducible over an open subgroup, pass to a normal open subgroup giving connected image and reducible restriction. Its summands are distinct by regularity and are permuted transitively. Hence the representation is induced from a stabilizer of index the number of summands. Some element fixes no summand, so the trace vanishes on an open coset. This gives positive density. Conversely a strongly irreducible member has no open coset of trace zero by the matrix span argument of \cite[\S{}12.3]{GoII}. The trace-zero locus has density zero by \cite[\S{}2.4]{GoI}. The same argument away from components of identically zero trace shows existence of the density also in the first case. Trace vanishing at good places is independent of the member. This proves that either all members are imprimitive or all strongly irreducible.
+
+In the latter case the connected derived group acts irreducibly. Apart from the special linear groups the alternatives are the rotation triple, the symmetric cube of a plane, the standard symplectic four and a tensor of two standard planes. Each preserves a unique line of forms. This would give an ordinary multiplier as in \cite[\S{}2.2]{GoI}. Thus one has the asserted special linear action.
+
+For the class-number criterion consider the system of traceless endomorphisms. It is weakly compatible by the tensor operations and removal of the scalar summand. By \cite[Lemma 5.3.1(1)]{BLGGT}, which requires no regularity, the preimage of the identity component cuts out a fixed Galois extension. This is the \emph{projective} component field, since the adjoint action of $\mathrm{PGL}_n$ is faithful. At any finite place choose a coefficient prime away from its residue characteristic. By \cite{Va} and the scalar inertia condition, adjoint inertia consists of unipotents. A characteristic-zero unipotent lies in the identity component by the one-parameter subgroup through its powers. Hence the fixed field extension is unramified at this place and therefore at all finite places. Any permutation of the connected blocks factors through this extension, as scalars act trivially on subspaces. A nontrivial such permutation image for $n\le4$ is solvable, so has a nontrivial abelian quotient. Over a CM field of class number one this contradicts class field theory.
+
+\subsection{Openness and distinct coefficient embeddings}
+
+Abbreviate $K_{\mathrm{ad}}$ to $K$ in \S\S{}17--19. Omitting any finite set of good primes leaves (17.1) unchanged. Compare two coefficient embeddings at one auxiliary prime away from the omissions. If they agree on the remaining $a_v$, the corresponding adjoint traces agree everywhere by Chebotarev, hence also at the omitted good classes. This proves the assertion. In particular the closed adjoint trace field at the chosen realization over $u$ is exactly $K_u$ by continuity.
+
+The projective Zariski closure is $\mathrm{PGL}_n$ geometrically. Its adjoint module is the space of traceless endomorphisms, with trace given by (17.1). Thus \cite[Proposition 0.6(a) and Theorem 0.7]{Pi} supplies an open image in a $K_u$-form $G_u$. At a second coefficient choice inducing the same embedding of $K$ the adjoint representations agree by traces over a common algebraic closure. An intertwiner identifies the algebraic closures of their images, allowing the inverse-transpose automorphism. This explains the single representative for $u$.
+
+At a rational prime $\ell$ use the product of restrictions of scalars from $K_u$ to $\mathbb Q_\ell$. Its absolute factors are indexed by the embeddings of $K$ into $\overline{\mathbb Q}_\ell$. A graph between two of them in the joint connected closure would contain the projection of the full joint image, by self-normalization of a graph between adjoint groups. Every group isomorphism preserves the adjoint trace. Thus two distinct embeddings would agree on the generators (17.1). This is impossible. As in \cite[\S{}13.1]{GoII}, the connected joint closure is the full product. The $\mathbb Q_\ell$-Lie algebra of the compact image is an ideal in that product Lie algebra and projects onto each local algebra by individual openness. Thus the simultaneous image is open.
+
+\section{Simultaneous residual images}
+
+\subsection{Irreducibility of the adjoint reduction}
+
+Write $D=n^2-1$. Take a Galois number field $E/\mathbb Q$ containing $K$, the good coefficients and fields of definition for the original members after \cite[Lemma 5.3.1(3)]{BLGGT}. For sufficiently large $\ell$ the adjoint reductions are absolutely irreducible, even on the maximal abelian extension. Indeed the adjoint compatible system is semisimple with common good polynomials, and has type A connected derived action irreducible on the traceless endomorphisms. Its bounded weights, crystallinity above large $\ell$ and uniform potential unipotence at the bad primes are exactly what is needed in \cite[\S{}9.3]{GoI} for \cite[Theorem 3.12(v)]{Hu}. Regularity of the adjoint weights is unnecessary.
+
+Choose at each place $\lambda$ over $u$ an invariant lattice in the original space. Its traceless endomorphisms form an integral lattice $L_\lambda$ in the adjoint representation. Since the semisimplified reduction is irreducible, the actual reduction of this lattice is irreducible. The standard lattice also has absolutely irreducible reduction. A proper invariant subspace would give the nonzero proper invariant subspace of traceless maps from the quotient into that subspace.
+
+\subsection{Integral forms over the adjoint field}
+
+Omit ramification in $E$ and primes at most $2n+1$. Fix $\lambda$ over $u$ and set $\mathcal O=\mathcal O_{E_\lambda}$. For each $\sigma\in\operatorname{Gal}(E_\lambda/K_u)$ the coefficient conjugate of the adjoint has the same traces. There is a unique intertwiner which is a Lie algebra isomorphism. Indeed any linear intertwiner identifies the connected adjoint copies of $\mathrm{PGL}_n$ by conjugation. The differential of the induced group isomorphism gives a Lie algebra intertwiner on $\mathfrak{sl}_n$, identifying the Lie algebra of the adjoint copy with $\mathfrak{sl}_n$ via the adjoint differential. Two such intertwiners differ by a scalar by Schur's lemma, and only the identity scalar preserves the bracket. Uniqueness gives definition over $E_\lambda$ and the cocycle condition.
+
+The intertwiners preserve the corresponding lattices. First they do so up to homothety, by scaling to an integral map with nonzero reduction and using absolute irreducibility on both sides. A Lie isomorphism must then preserve the lattice itself since $[L_\lambda,L_\lambda]=L_\lambda$, as is seen on matrix units and diagonal differences. Scaling this equality by a nonunit would change the two sides by different powers of the scalar. Each associated automorphism of $\mathrm{PGL}_n$ extends integrally. After removing inverse transpose if needed it is inner. A matrix normalizing $\mathfrak{sl}_n(\mathcal O)$ normalizes the full matrix algebra since $n$ is a unit. By elementary divisors it is a scalar times a matrix in $\mathrm{GL}_n(\mathcal O)$.
+
+Finite unramified descent gives a smooth adjoint model over $\mathcal O_u$ with the descended lattice as Lie algebra, containing the projective image in its integral points. It realizes the local form of \S{}17.3. Indeed the descent maps are determined by the adjoint representation of the dense image, which also determines the descent maps in that model. Over the finite residue field the form is split or unitary, since the diagram group has order two and inner modifications over a finite field are trivial by Lang's theorem \cite{La}.
+
+At a fixed $\ell$ take the direct sum of these residue Lie algebras over $\mathbb F_\ell$. After extension to $\overline{\mathbb F}_\ell$ this is a sum of $h=[K:\mathbb Q]$ irreducible adjoint modules. They are pairwise inequivalent outside a fixed finite set of rational primes. To see this choose finitely many good $a_v$ generating $K$. Every pair of distinct embeddings into a common normal closure differs on some chosen value. Omit the test characteristics and the primes at the denominators and nonzero differences of these conjugates. The reductions distinguish every pair of residue embeddings, including embeddings over the same $u$. Thus multiplicity one is obtained over the prime field after accounting for all of its geometric factors.
+
+\subsection{Logarithms in the Lie algebra}
+
+Every residual projective projection has order divisible by $\ell$ at all sufficiently large places. Otherwise the linear group too would have order prime to $\ell$ infinitely often, since the scalar subgroup in the residue field has order prime to $\ell$. A finite linear group of this kind has an abelian normal subgroup of index bounded solely in terms of $n$, by Jordan's theorem \cite{Jo}. One can use its characteristic-zero version by lifting the representation successively modulo powers of $\ell$: the obstruction at each stage is a second cohomology class with coefficients in the additive matrix space, zero by averaging. The resulting lift is faithful by reduction.
+
+That abelian normal subgroup has to be scalar. Otherwise its simultaneous eigenspaces would give at least two summands permuted by the group. The traceless endomorphisms scalar on each summand form a proper nonzero invariant subspace in the adjoint, contradicting \S{}18.1. Thus the projective exponent divides a fixed integer $a$, for example the factorial of the index bound. For every fixed good $v$ the common adjoint polynomial would divide $(X^a-1)^D$ modulo infinitely many coefficient primes. Vanishing of the remainder gives divisibility in characteristic zero. This would hold on the entire projective group by density, impossible on its diagonal torus.
+
+Let $H$ be the joint residual projective image. I regard $H$ as a matrix group over $\mathbb F_\ell$ on the direct sum of \S{}18.2. Its nonidentity $\ell$-elements are unipotents of order $\ell$ for $\ell>D$. Their truncated logarithms lie in the Lie algebra
+\[
+                         \mathfrak g=\bigoplus_{u\mid\ell}
+                                          \operatorname{Lie}(G_u)(\kappa_u).
+\]
+Indeed over the algebraic closure each projective unipotent has a unique unipotent representative $y$ on the standard space. The identity $\log(\operatorname{Ad} y)=\operatorname{ad}(\log y)$ follows by expanding the conjugation action of $\exp(t\log y)$, with all degrees bounded and all denominators invertible for sufficiently large $\ell$. The standard logarithm is traceless. This proves membership geometrically, hence also over the prime field.
+
+The $\mathbb F_\ell$-span of the logarithms is invariant under $H$ and projects nontrivially onto every absolute factor. For the latter, lift an element of order $\ell$ of the indicated projection and take the $\ell$-primary part in the cyclic group of that lift. It retains the projection, also in each conjugate embedding. The distinct irreducibles in \S{}18.2 now imply that the span is the entire Lie algebra. Its dimension over $\mathbb F_\ell$ is $d=hD$.
+
+\subsection{A bounded index becomes surjectivity on the commutator}
+
+Take $d$ such logarithms $X_i$ forming a basis. In the adjoint matrix representation consider
+\begin{equation*}
+      (t_1,\ldots,t_d)\longmapsto\exp(t_1 X_1)\cdots\exp(t_d X_d).           \tag{18.1}
+\end{equation*}
+The entries are polynomials of bounded degree independent of $\ell$. At prime-field arguments the factors are powers of elements of $H$. Project to $d$ matrix coordinates for which the differential at zero is invertible. Its Jacobian determinant is a nonzero polynomial of bounded degree, so there are at least $\ell^d-O(\ell^{d-1})$ points with nonsingular differential. If $B$ bounds the coordinate degrees, each fibre contains at most $B^d$ such points by the affine B\'ezout bound for isolated solutions. A nonsingular point is isolated even if the fibre has positive-dimensional components elsewhere. Thus $|H|\ge c\ell^d$ for a fixed positive $c$.
+
+By the orders of the split and unitary adjoint groups the ambient finite product has size $O(\ell^d)$. Consequently $H$ has bounded index. For large $\ell$ every element of order $\ell$ of the ambient product acts trivially on its cosets modulo $H$, since there are fewer than $\ell$ cosets. This puts all such elements in $H$. In each factor the image of the simply connected group is $\mathrm{PSL}_n$ or $\mathrm{PSU}_n$ over the corresponding finite field, simple in the range at hand \cite[Lemma 5.2.3]{BCGNT}. These groups contain nontrivial unipotents and are generated by their elements of order $\ell$ by simplicity. The quotient of the adjoint rational points by this image is abelian of order prime to $\ell$, by determinant modulo $n$th powers in the split case and the corresponding norm-one determinant in the unitary case. This proves
+\begin{equation*}
+                           [H,H]=\prod_{u\mid\ell}G_u(\kappa_u)^+.          \tag{18.2}
+\end{equation*}
+In particular every logarithm used in (18.1) comes from an element of the product in (18.2).
+
+\section{Lifting and separating the primes}
+
+\subsection{Congruence layers}
+
+Write $P_\ell^+=\prod_{u\mid\ell}P_u^+$ and let $C_i$ be the joint kernel of reduction modulo $\ell^i$ in the product of the integral adjoint groups. Smoothness and unramifiedness identify $C_i/C_{i+1}$ additively with $\mathfrak g$ for $i\ge1$, by sending $1+\ell^i X$ to $\bar X$ in the adjoint matrices. This is the infinitesimal lifting property for the square-zero ideal $(\ell^i)/(\ell^{i+1})$, using the injective adjoint differential in the large characteristics in question.
+
+Let $J\subseteq P_\ell^+$ be a closed subgroup with full reduction (18.2). For an element $y$ of order $\ell$ used in \S{}18.3 lift $y$ to $g\in J$ and put $N=g-1$. One has $N^D\equiv0$ modulo $\ell$ in each adjoint block, so $N^\ell\equiv0$ modulo $\ell^2$ once $\ell>2D$. Expanding by the binomial theorem and using $\binom{\ell}{j}/\ell\equiv(-1)^{j-1}/j$ for $0<j<\ell$ gives
+\[
+                           (g^\ell-1)/\ell\equiv\log y\pmod{\ell}.
+\]
+The full prime-field span in \S{}18.3 shows that $J\cap C_1$ covers the entire first layer. Raising to the $\ell$th power sends $1+\ell^i X$ to $1+\ell^{i+1}X$ modulo $\ell^{i+2}$ for $i\ge1$. Thus every successive layer is covered. Closedness gives $C_1\subset J$, proving $J=P_\ell^+$. Apply this to the image of $\Delta_F$ by (18.2) and then to the closed commutator of $P_\ell^+$ itself by perfectness of the finite product. This proves local surjectivity and topological perfectness.
+
+For $\ell$ split completely in $E$ one has $E_\lambda=K_u=\mathbb Q_\ell$. The group on the standard integral lattice for the commutator is contained in $\mathrm{SL}_n(\mathbb Z_\ell)$ and projects onto $\mathrm{PGL}_n(\mathbb Z_\ell)^+$. This is the image of $\mathrm{SL}_n(\mathbb Z_\ell)$, by extracting $n$th roots of principal units. Thus together with central scalars the commutator image gives the whole special linear group. That group is perfect for $n\ge3$, by elementary generation over the local ring and the commutator formula for elementary matrices with three distinct indices. Central scalars have no effect on commutators, proving the standard assertion.
+
+\subsection{Independence at different residue characteristics}
+
+Every nontrivial finite simple quotient of $P_\ell^+$ is nonabelian by perfectness. It kills the normal pro-$\ell$ subgroup $C_1$, so is one of the finite factors of (18.2). To separate residue characteristics without a catalogue of exceptional isomorphisms, observe that each such group contains a subgroup of order $\ell$ on which its normalizer induces all the square multipliers in $\mathbb F_\ell^\times$. Use the upper triangular unipotents and the diagonal action in a copy of $\mathrm{SL}_2(\mathbb F_\ell)$. For the unitary case use a hyperbolic plane whose hermitian matrix is a trace-zero scalar times the standard alternating matrix. It is preserved by that copy of $\mathrm{SL}_2$, and the unipotent subgroup survives projectivization.
+
+An isomorphism to a factor in characteristic $r\ne\ell$ would give such a subgroup in $\mathrm{PGL}_n(\overline{\mathbb F}_r)$. Scale a lift of a generator to have $\ell$th power one. Some eigenvalue ratio has order $\ell$. The set of ratios is preserved by raising to all those square powers, since the conjugacy is projective. This would give at least $(\ell-1)/2$ nonidentity ratios, exceeding $n(n-1)$ for all sufficiently large $\ell$.
+
+Finally the compact image of $\Delta_F$ surjects onto each $P_\ell^+$. A minimal failure of surjectivity onto a finite product would identify a nontrivial common profinite quotient of one factor and the product of the others, by the two closed kernels in Goursat's lemma. A nontrivial profinite quotient has a nontrivial finite simple quotient. Since it must be nonabelian, on the product side it comes from a single factor by commutation and normality. This contradicts the preceding argument. All finite projections are therefore onto, and compactness gives (17.2). This completes Theorem H.
+
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+
+\begingroup\raggedright
+\begin{thebibliography}{BLGGT}
+
+\bibitem[BCGNT]{BCGNT}
+G. Boxer, F. Calegari, T. Gee, J. Newton and J. A. Thorne, \emph{\href{https://arxiv.org/abs/2309.15880v3}{The Ramanujan and Sato--Tate conjectures for Bianchi modular forms}}, arXiv:2309.15880v3 (2025), Theorem 3.2.1, \S\S{}4--5, Definition 6.1.1, Proposition 6.2.3, proof of Theorem 6.2.4 and Theorem 7.2.1. Page references are to this version.
+
+\bibitem[BLGGT]{BLGGT}
+T. Barnet-Lamb, T. Gee, D. Geraghty and R. Taylor, \emph{\href{https://arxiv.org/abs/1010.2561}{Potential automorphy and change of weight}}, Annals of Mathematics (2) 179 (2014), 501--609, \S\S{}1.4, 2.1 and 5.1, Lemmas 1.4.3 and 5.3.1, Corollary 4.5.2 and Proposition 5.3.2.
+
+\bibitem[Hu]{Hu}
+C. Y. Hui, \emph{\href{https://arxiv.org/abs/2208.04002v2}{Monodromy of subrepresentations and irreducibility of low degree automorphic Galois representations}}, Theorem 1.4(i), \S{}3.4, Theorem 3.12(v) and the proof of Theorem 4.1, arXiv:2208.04002v2 (2023).
+
+\bibitem[Jo]{Jo}
+M. J. Collins, \emph{On Jordan's theorem for complex linear groups}, Journal of Group Theory 10 (2007), 411--423.
+
+\bibitem[KKW]{KKW}
+A. Kumar, M. Kumari and A. Weiss, \emph{\href{https://arxiv.org/abs/2201.09278v2}{On the Lang--Trotter conjecture for Siegel modular forms}}, arXiv:2201.09278v2 (2026), Theorem 1.5 and \S{}3.1.
+
+\bibitem[La]{La}
+S. Lang, \emph{\href{https://wstein.org/papers/bib/Lang-Algebraic_Groups_Over_Finite_Fields.pdf}{Algebraic groups over finite fields}}, American Journal of Mathematics 78 (1956), 555--563, Theorem 1.
+
+\bibitem[Pi]{Pi}
+R. Pink, \emph{\href{https://people.math.ethz.ch/~pinkri/ftp/LastVersion.pdf}{Compact subgroups of linear algebraic groups}}, Journal of Algebra 206 (1998), 438--504, Proposition 0.6(a) and Theorem 0.7.
+
+\bibitem[ShT]{ShT}
+A. Shavali, \emph{\href{https://arxiv.org/abs/2502.10799v1}{On the image of automorphic Galois representations}}, arXiv:2502.10799v1 (2025).
+
+\bibitem[Sv]{Sv}
+A. Shavali, \emph{\href{https://arxiv.org/abs/2603.19768v2}{Irreducibility and monodromy of automorphic Galois representations of $\mathrm{GL}(4)$}}, Theorems A--B and \S{}7, arXiv:2603.19768v2 (2026).
+
+\bibitem[Va]{Va}
+I. Varma, \emph{\href{https://arxiv.org/abs/1411.2520}{Local-global compatibility for regular algebraic cuspidal automorphic representations when $\ell\ne p$}}, arXiv:1411.2520, Theorem (1ss). See also \href{https://doi.org/10.1017/fms.2024.7}{the published version}, Forum of Mathematics, Sigma 12 (2024), e21.
+
+\bibitem[I]{GoI}
+D. Goel, \emph{Exterior Cubes Break the Rank-Six Galois Irreducibility Barrier}, preprint (2026).
+
+\bibitem[II]{GoII}
+D. Goel, \emph{One Symplectic Member Forces Strong Irreducibility at Almost Every Prime in Rank Six}, preprint (2026).
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

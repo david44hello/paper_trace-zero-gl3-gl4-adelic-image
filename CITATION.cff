@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you cite this manuscript, please use the metadata below."
+title: "Trace Zero Decides Strong Irreducibility and Full Adelic Image for Non-Self-Dual GL(3) and GL(4)"
+type: article
+authors:
+  - family-names: "Goel"
+    given-names: "Dave"
+    orcid: "https://orcid.org/0009-0008-7568-1943"
+version: "1"
+date-released: "2026-12-17"
+repository-code: "https://github.com/david44hello/paper_trace-zero-gl3-gl4-adelic-image"
