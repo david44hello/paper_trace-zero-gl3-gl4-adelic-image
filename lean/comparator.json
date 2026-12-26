@@ -1,0 +1,17 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "TraceZeroAdelic.Paper.theorem_H_dichotomy",
+    "TraceZeroAdelic.Paper.theorem_H_cm_class_number_one",
+    "TraceZeroAdelic.Paper.theorem_H_adelic",
+    "TraceZeroAdelic.Paper.theorem_H"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

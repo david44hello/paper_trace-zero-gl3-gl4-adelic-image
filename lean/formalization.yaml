@@ -1,0 +1,257 @@
+version: v0.4
+project:
+  name: Trace zero dichotomy and adelic projective image for non-self-dual GL(3) and GL(4)
+  description: >-
+    Partial Lean 4 formalization of Theorem H (Sections 17-19) of the cited v1
+    preprint, using Lean v4.35.0, Mathlib v4.35.0, and only Lean's three
+    standard axioms (propext, Classical.choice, Quot.sound) with zero custom
+    Lean axioms. The package constructs the foundational automorphic, Galois,
+    monodromy, and adelic projective objects (P102_1D/*) and proves four
+    compared headline declarations in TraceZeroAdelic.Paper (theorem_H_dichotomy,
+    theorem_H_cm_class_number_one, theorem_H_adelic, theorem_H) together with
+    standalone algebraic, Lie-theoretic, p-adic congruence-lifting, and
+    prime-separation cores across Sections 17-19 and a compiled joint-consistency
+    witness. This formalization is partial because, alongside cited external
+    theorems (published results and preprints), 17 steps of this paper's own
+    proof across Sections 17-19 remain packaged as explicit typed hypotheses
+    rather than proved in Lean: 3 in
+    PublishedDichotomyInputs (Section 17.2 Clifford block decomposition,
+    existence of positive natural density from a trace-zero coset, and
+    reduction from strong irreducibility to SL_n/orthogonal/symplectic cases)
+    and 14 in PublishedAdelicInputs (Section 17.3 unomitted-to-omitted adjoint
+    trace agreement in chebotarev_adjoint and simultaneous Lie-ideal
+    construction in goII_lie_openness; Sections 18.2-18.4 and 19.2 finite
+    unramified descent, split/unitary residual realization, order-l generation,
+    and commutator containment in integral_model_props; Section 18.4 polynomial
+    map (18.1) / affine Bezout fiber bound and uniform ambient group-order
+    bound in bezout_residual_bounds; Sections 18.3 and 19.1-19.2 congruence-layer
+    identifications, pro-l property of C_1, residual adjoint nilpotence, and
+    truncated-logarithm span in smooth_congruence_filtration; Section 19.2
+    projective-conjugacy eigenvalue normalization and permutations in
+    semisimple_pgl_eigenvalues; and Sections 18.1-18.2 and 19.1 compatible
+    split-model / standard Z_l-lattice identification in split_prime_lattice).
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.NT, math.RT]
+  msc2020: [11F80, 11F70, 11R45, 20G25]
+sources:
+- title: "Trace Zero Decides Strong Irreducibility and Full Adelic Image for Non-Self-Dual GL(3) and GL(4)"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25327849
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25327849
+  relationship: formalizes
+  note: >-
+    Version 1 preprint (December 17, 2026), Sections 17-19, Theorem H Parts
+    (A)-(F). Partial formalization: proves the algebraic, group-theoretic,
+    Lie-theoretic, congruence-lifting, and prime-separation cores of Theorem H
+    in Lean while packaging 17 paper-proof bridges across Sections 17.2-19.2
+    (3 in PublishedDichotomyInputs and 14 in PublishedAdelicInputs) as explicit
+    typed hypotheses alongside cited external theorems.
+- title: "Exterior Cubes Break the Rank-Six Galois Irreducibility Barrier"
+  authors: [Dave Goel]
+  type: paper
+  relationship: uses
+  note: >-
+    Companion paper [GoI]; Lemma 3.1, Corollary 3.3, Section 2.2, Section 2.4,
+    and Section 9.3 enter as explicit typed hypotheses in PublishedDichotomyInputs
+    and PublishedAdelicInputs.
+- title: "One Symplectic Member Forces Strong Irreducibility at Almost Every Prime in Rank Six"
+  authors: [Dave Goel]
+  type: paper
+  relationship: uses
+  note: >-
+    Companion paper [GoII]; Section 12.3 and Section 13.1 enter as explicit
+    typed hypotheses in PublishedDichotomyInputs and PublishedAdelicInputs.
+- title: "Potential automorphy and change of weight"
+  authors: [Thomas Barnet-Lamb, Toby Gee, David Geraghty, Richard Taylor]
+  id: 10.4007/annals.2014.179.2.3
+  type: paper
+  location: https://arxiv.org/abs/1010.2561
+  relationship: uses
+  note: >-
+    Cited as [BLGGT]; Sections 1.4 and 5.1 (Fontaine/Hodge-Tate conventions)
+    and Lemma 5.3.1(1),(3) enter as explicit typed hypotheses.
+- title: "Compact subgroups of linear algebraic groups"
+  authors: [Richard Pink]
+  id: 10.1006/jabr.1998.7439
+  type: paper
+  location: https://people.math.ethz.ch/~pinkri/ftp/LastVersion.pdf
+  relationship: uses
+  note: >-
+    Cited as [Pi]; Proposition 0.6(a) and Theorem 0.7 enter as explicit typed
+    hypotheses in PublishedAdelicInputs.
+- title: "Monodromy of subrepresentations and irreducibility of low degree automorphic Galois representations"
+  authors: [Chun Yin Hui]
+  type: paper
+  location: https://arxiv.org/abs/2208.04002v2
+  relationship: uses
+  note: >-
+    Cited as [Hu]; Theorem 3.12(v) enters in PublishedAdelicInputs.
+- title: "Algebraic groups over finite fields"
+  authors: [Serge Lang]
+  id: 10.2307/2372673
+  type: paper
+  relationship: uses
+  note: >-
+    Cited as [La]; Theorem 1 enters in PublishedAdelicInputs.
+- title: "The Ramanujan and Sato-Tate conjectures for Bianchi modular forms"
+  authors: [George Boxer, Frank Calegari, Toby Gee, James Newton, Jack A. Thorne]
+  type: paper
+  location: https://arxiv.org/abs/2309.15880v3
+  relationship: uses
+  note: >-
+    Cited as [BCGNT]; Lemma 5.2.3 enters in PublishedAdelicInputs.
+- title: "On Jordan's theorem for complex linear groups"
+  authors: [Michael J. Collins]
+  id: 10.1515/JGT.2007.032
+  type: paper
+  relationship: uses
+  note: >-
+    Cited as [Jo]; Jordan's theorem enters in PublishedAdelicInputs.
+- title: "Local-global compatibility for regular algebraic cuspidal automorphic representations when l != p"
+  authors: [Ila Varma]
+  id: 10.1017/fms.2024.7
+  type: paper
+  location: https://arxiv.org/abs/1411.2520
+  relationship: uses
+  note: >-
+    Cited as [Va]; local-global inertia transfer is absorbed into the Galois
+    formulation of HasScalarSemisimpleInertiaEverywhere.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: Trace zero dichotomy and adelic projective image for non-self-dual GL(3) and GL(4) (partial)
+  abstract: >-
+    Partial Lean 4 formalization of Theorem H (Sections 17-19) for regular
+    algebraic non-self-dual cuspidal automorphic representations of GL_3 and
+    GL_4 over totally real or CM number fields. Proves the algebraic,
+    group-theoretic, Lie-theoretic, congruence-lifting, and prime-separation
+    deductions of Theorem H from Lean's three standard axioms and explicit
+    typed inputs, while 17 paper-proof bridges across Sections 17.2-19.2 (3 in
+    PublishedDichotomyInputs and 14 in PublishedAdelicInputs) remain packaged
+    as typed hypotheses alongside cited external theorems.
+status:
+  completeness: partial
+  scope: >-
+    Four headline Theorem H declarations (theorem_H_dichotomy,
+    theorem_H_cm_class_number_one, theorem_H_adelic, theorem_H) are exposed in
+    RegistryChallenge against RegistrySolution, backed by standalone proof
+    modules across Sections 17-19 and a compiled joint-consistency witness.
+    Partial because 17 paper-proof bridges across Sections 17.2-19.2 remain
+    packaged as explicit typed hypotheses alongside cited external theorems:
+    3 in PublishedDichotomyInputs (Clifford block decomposition, positive
+    natural density existence, and strong-irreducibility reduction to
+    SL_n/orthogonal/symplectic matrix groups) and 14 in PublishedAdelicInputs
+    (chebotarev_adjoint unomitted-to-omitted agreement; goII_lie_openness
+    simultaneous Lie-ideal construction; integral_model_props finite unramified
+    descent, split/unitary residual realization, order-l generation, and
+    commutator containment; bezout_residual_bounds polynomial map (18.1) /
+    affine Bezout bound and uniform ambient group-order bound;
+    smooth_congruence_filtration layer identifications, pro-l C_1, residual
+    adjoint nilpotence, and truncated-logarithm span; semisimple_pgl_eigenvalues
+    projective-conjugacy eigenvalue relation; and split_prime_lattice compatible
+    split-model identification).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: []
+    tool_setup: "Written with the help of AI."
+fidelity:
+  divergences: >-
+    (1) 17 paper-proof bridges across Sections 17.2-19.2 remain packaged as
+    explicit typed hypotheses in PublishedDichotomyInputs (3 items: Clifford
+    block decomposition, positive natural density existence, and reduction from
+    strong irreducibility to SL_n/orthogonal/symplectic cases) and
+    PublishedAdelicInputs (14 items: chebotarev_adjoint, goII_lie_openness Lie
+    ideal, integral_model_props [isModel, splitOrUnitary, genOrderL,
+    commLePlus], bezout_residual_bounds [map (18.1) + ambient order],
+    smooth_congruence_filtration [layer identifications, pro-l C_1, residual
+    adjoint nilpotence, truncated-logarithm span], semisimple_pgl_eigenvalues,
+    and split_prime_lattice); (2) HasScalarSemisimpleInertiaEverywhere is
+    stated directly on an attached Galois member away from the residue
+    characteristic, absorbing [Va] into the hypothesis formulation; (3) the
+    unnumbered rank-5 remark and literature comparisons following Theorem H in
+    Section 17.1 are not formalized.
+review:
+  status: machine-checked
+  reviewers: []
+  notes: >-
+    Lean 4 kernel, scripts/check.sh, and comparator configuration checked all
+    46 mapped declarations with zero custom axioms; independent clerk and
+    verifier review follows freeze.
+alignment:
+  namespace: TraceZeroAdelic.Paper
+  statements:
+  - source: >-
+      Theorem H Part (A) (Section 17.1-17.2): zero-trace dichotomy for regular
+      algebraic non-self-dual GL_3/GL_4 cusps over totally real or CM fields
+      (positive density + imprimitive of index dividing n, versus density 0 +
+      strongly irreducible with connected derived monodromy SL_n).
+    lean: TraceZeroAdelic.Paper.theorem_H_dichotomy
+    module: RegistryChallenge
+    status: partial
+    note: >-
+      Proved from PublishedDichotomyInputs (cited external theorems plus 3
+      packaged Section 17.2 bridges: Clifford block decomposition, positive
+      natural density existence, and strong-irreducibility reduction to
+      SL_n/orthogonal/symplectic cases).
+  - source: >-
+      Theorem H Part (B) (Section 17.1-17.2): CM class-number-one criterion
+      forcing Alternative (2) under everywhere scalar semisimple inertia.
+    lean: TraceZeroAdelic.Paper.theorem_H_cm_class_number_one
+    module: RegistryChallenge
+    status: partial
+    note: >-
+      Proved from PublishedDichotomyInputs (including the 3 packaged Section
+      17.2 bridges) with [Va] absorbed into HasScalarSemisimpleInertiaEverywhere.
+  - source: >-
+      Theorem H Parts (C)-(F) (Sections 17.3, 18, 19): omission invariance of
+      K_ad, simultaneous openness at every prime l, integral models outside
+      finite S_bad with residual commutator eq. (18.2), simultaneous adelic
+      projective commutator image eq. (17.2), and split-prime standard lattice
+      image SL_n(Z_l).
+    lean: TraceZeroAdelic.Paper.theorem_H_adelic
+    module: RegistryChallenge
+    status: partial
+    note: >-
+      Proved from PublishedAdelicInputs, which packages 14 paper-proof bridges
+      across Sections 17.3-19.2 (chebotarev_adjoint, goII_lie_openness Lie
+      ideal, integral_model_props [isModel/splitOrUnitary/genOrderL/commLePlus],
+      bezout_residual_bounds [map (18.1) + ambient order],
+      smooth_congruence_filtration [layer chart/pro-l C_1/nilpotence/log span],
+      semisimple_pgl_eigenvalues, and split_prime_lattice).
+  - source: >-
+      Master Theorem H (Section 17.1): combined Parts (A)-(F).
+    lean: TraceZeroAdelic.Paper.theorem_H
+    module: RegistryChallenge
+    status: partial
+    note: >-
+      Assembles theorem_H_dichotomy, theorem_H_cm_class_number_one, and
+      theorem_H_adelic under PublishedInputs (partial due to all 17 packaged
+      paper-proof bridges across Sections 17.2-19.2).
+acknowledgements: >-
+  Uses Mathlib v4.35.0.
