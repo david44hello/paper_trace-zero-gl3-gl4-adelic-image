@@ -1,24 +1,29 @@
 # Trace Zero Decides Strong Irreducibility and Full Adelic Image for Non-Self-Dual GL(3) and GL(4)
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v1` (December 17, 2026)
+**Version:** `v2` (2026-12-27)  
+**Permanent record:** https://mathpreprints.org/XVVEI.LJSNV  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25679724  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25327848
 
-This repository contains the frozen manuscript (`v1`) and public LaTeX source for *Trace Zero Decides Strong Irreducibility and Full Adelic Image for Non-Self-Dual GL(3) and GL(4)*.
+## Abstract
 
-This paper is Part III of a three-paper series with *Exterior Cubes Break the Rank-Six Galois Irreducibility Barrier* (Part I) and *One Symplectic Member Forces Strong Irreducibility at Almost Every Prime in Rank Six* (Part II).
+Let π be a regular algebraic cuspidal automorphic representation of GL_n, with n = 3 or 4, over a totally real or CM field F, and suppose that π is not essentially self-dual. I prove a zero-trace dichotomy: either the good places at which the Frobenius trace vanishes have positive density and every attached Galois representation is induced from a proper open subgroup, or this density is zero and every attached Galois representation is strongly irreducible with connected derived group SL_n. In the second case I determine the simultaneous projective image of the closed commutator subgroup of G_F over the adjoint trace field: outside a finite set of rational primes it is the full product, over the places u of that field, of the integral points of the corresponding forms of PGL_n whose reductions lie in the image of the simply connected cover. At retained primes split completely in a sufficiently large coefficient field, the image on each standard lattice is SL_n(ℤ_ℓ).
 
-## Summary
+## Lean 4 Verification
 
-For a non-essentially-self-dual regular algebraic cuspidal automorphic representation `π` of `GL_n` (`n = 3` or `4`) over a totally real or CM field `F`, a zero-trace dichotomy holds: either the good places with vanishing Frobenius trace have positive density and every attached Galois representation is induced from a proper open subgroup, or this density is zero and every attached Galois representation is strongly irreducible with connected derived group `SL_n`. In the second case, the simultaneous projective image of the closed commutator subgroup of `G_F` over the adjoint trace field is determined outside a finite set of rational primes as the full product of integral points of the corresponding forms of `PGL_n` whose reductions lie in the image of the simply connected cover, and at retained primes split completely in a sufficiently large coefficient field the image on each standard lattice is `SL_n(ℤ_ℓ)`.
+Lean source link (when available): https://github.com/david44hello/paper_trace-zero-gl3-gl4-adelic-image/tree/main/lean
 
-## Repository Contents
+## Contents
 
-| Path | Description |
-| --- | --- |
-| `paper/trace_zero_gl3_gl4_adelic_image_v1.pdf` | Frozen `v1` manuscript PDF (6 pages) |
-| `paper/trace_zero_gl3_gl4_adelic_image.tex` | Public LaTeX source for `v1` |
-| `SHA256SUMS` | SHA-256 checksums for the manuscript, source, and repository metadata |
+- `paper/trace_zero_gl3_gl4_adelic_image_v2.pdf`: the paper (v2, 6 pages).
+- `paper/trace_zero_gl3_gl4_adelic_image_v2.tex`: its LaTeX source.
+- `lean/`: the Lean 4 formalization.
+- `SHA256SUMS`: checksums of the files.
 
-## Rights
+Earlier versions remain available at their tags.
 
-Manuscript (`paper/`) and repository documentation: Copyright (C) Dave Goel 2026–now. All rights reserved.
+## License
+
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. Apache License, Version 2.0.
